@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "models": [
+    {
+      "id": "qwen35-9b-core",
+      "family": "Alibaba Qwen3.5-9B (Resident Daily Driver)",
+      "lineage": "qwen35_dense_hybrid",
+      "recommended_artifact": {
+        "file": "models/qwen3.5-9b-q4_k_m.gguf",
+        "mmproj_file": "models/qwen3.5-9b-mmproj-f16.gguf",
+        "size_gib": 6.19
+      },
+      "official_sampling": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "reasoning_effort": "none"
+      },
+      "runners": {
+        "ollama": {
+          "endpoint": "http://127.0.0.1:11434/v1",
+          "model_tag": "qwen3.5:9b"
+        }
+      }
+    },
+    {
+      "id": "glm-47-flash-30b-a3b",
+      "family": "Z.ai GLM-4.7-Flash 30B-A3B (TFPR Stage 1 Sparse MoE Proposer)",
+      "lineage": "zai_glm4_mla_moe",
+      "recommended_artifact": {
+        "file": "models/glm-4.7-flash-30b-a3b-iq2_m.gguf",
+        "size_gib": 9.61
+      },
+      "official_sampling": {
+        "temperature": 0.25,
+        "top_p": 0.95,
+        "reasoning_effort": "none"
+      },
+      "runners": {
+        "llamacpp": {
+          "port": 8083,
+          "flags": ["-ngl", "99", "-fa", "on", "-c", "32768", "--parallel", "1", "-ctk", "q8_0", "-ctv", "q8_0", "--jinja", "--host", "127.0.0.1"]
+        }
+      }
+    },
+    {
+      "id": "inkling-2-mini-26b-a3b",
+      "family": "Thinking Machines Inkling-2-Mini 26.4B-A3.4B (TFPR Stage 3 Looped-MoE Falsifier)",
+      "lineage": "thinking_machines_inkling2_loop",
+      "recommended_artifact": {
+        "file": "models/inkling-2-mini-iq2_m.gguf",
+        "mmproj_file": "models/inkling-2-mini-mmproj-f16.gguf",
+        "size_gib": 8.07
+      },
+      "official_sampling": {
+        "temperature": 0.1,
+        "top_p": 0.9
+      },
+      "runners": {
+        "colibri": {
+          "port": 8001,
+          "env": {"COLI_VULKAN": "0", "COLI_CUDA": "1"},
+          "supports_systemone": true
+        },
+        "llamacpp": {
+          "port": 8084,
+          "flags": ["-ngl", "99", "-fa", "on", "-c", "16384", "--parallel", "1", "-ctk", "q8_0", "-ctv", "q8_0", "--jinja", "--host", "127.0.0.1"]
+        }
+      }
+    },
+    {
+      "id": "qwen38-27b-mtp",
+      "family": "Alibaba Qwen3.8-27B Dense + Embedded MTP (TFPR Stage 4 Judicial Arbiter)",
+      "lineage": "qwen38_dense_deltanet_mtp",
+      "recommended_artifact": {
+        "file": "models/qwen3.8-27b-iq3_xxs-mtp.gguf",
+        "mmproj_file": "models/qwen3.8-27b-mmproj-q8_0.gguf",
+        "size_gib": 9.84
+      },
+      "official_sampling": {
+        "temperature": 0.15,
+        "top_p": 0.8
+      },
+      "runners": {
+        "llamacpp": {
+          "port": 8082,
+          "flags": [
+            "-ngl", "99", "-fa", "on", "-c", "32768",
+            "-ctk", "q8_0", "-ctv", "q8_0",
+            "--spec-type", "draft-mtp", "--spec-draft-n-max", "2", "--parallel", "1",
+            "--jinja", "--host", "127.0.0.1"
+          ]
+        }
+      }
+    }
+  ]
+}

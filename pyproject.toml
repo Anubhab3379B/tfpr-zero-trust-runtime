@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tfpr-zero-trust-runtime"
+version = "1.0.0"
+description = "Tri-Lineage Falsification & Deterministic Proof Relay (TFPR) with port-scoped single-GPU baton scheduling, 6-layer zero-trust MCP/agent security, SHA-256 chain-of-custody tracing, and Ampere BF16 frozen-embedding QLoRA."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Anubhab3379B" }]
+dependencies = [
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+qlora = [
+    "torch>=2.4.0",
+    "transformers>=4.46.0",
+    "peft>=0.13.0",
+    "bitsandbytes>=0.44.0",
+]
+dev = [
+    "ruff>=0.8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["tfpr_runtime*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

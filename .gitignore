@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Runtime state, traces, weights & outputs
+data/*.db
+data/*.db-*
+data/*.jsonl
+data/engine_baton.json
+data/mcp_tool_pins.json
+data/remote_worker_endpoint.json
+outputs/
+models/
+*.gguf
+*.safetensors
+.env
+.DS_Store
+Thumbs.db
