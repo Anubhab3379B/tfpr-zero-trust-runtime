@@ -21,6 +21,7 @@ import sqlite3
 import time
 from typing import Any, ParamSpec, TypeVar
 
+from tfpr_runtime._provenance import compute_origin_genesis_hash
 from tfpr_runtime.security_guard import redact_secrets
 
 P = ParamSpec("P")
@@ -29,7 +30,8 @@ R = TypeVar("R")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRACES_JSONL_PATH = REPO_ROOT / "data" / "tool_traces.jsonl"
 WORKSPACE_DB_PATH = REPO_ROOT / "data" / "workspace.db"
-GENESIS_HASH = "0" * 64
+# Ledger genesis anchor is derived from the creator attribution (see `_provenance.py`).
+GENESIS_HASH = compute_origin_genesis_hash()
 
 _DDL = """
 CREATE TABLE IF NOT EXISTS tool_call_traces (

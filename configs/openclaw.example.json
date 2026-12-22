@@ -1,0 +1,57 @@
+{
+  "_comment": "Example agent-UI config (OpenClaw-style). Secrets are read from environment variables populated by your launcher from the OS credential store; nothing secret is stored in this file.",
+  "gateway": {
+    "port": 3000,
+    "bind": "loopback",
+    "mode": "local",
+    "auth": { "mode": "token", "rateLimit": { "maxAttempts": 5, "windowMs": 60000, "lockoutMs": 300000, "exemptLoopback": false } },
+    "uploads": { "enabled": true },
+    "controlUi": { "enabled": true, "dangerouslyDisableDeviceAuth": false, "allowedOrigins": ["http://127.0.0.1:3000"] }
+  },
+  "tools": {
+    "profile": "full",
+    "deny": ["ls", "read", "write", "edit", "apply_patch"],
+    "exec": { "security": "allowlist", "ask": "always", "strictInlineEval": true }
+  },
+  "agents": {
+    "entries": { "main": { "newSessionPermissionMode": "guarded" } },
+    "defaults": {
+      "model": { "primary": "ollama/qwen9b-chat-vision:latest" },
+      "imageModel": { "primary": "ollama/qwen9b-chat-vision:latest" }
+    }
+  },
+  "models": {
+    "providers": {
+      "ollama": {
+        "name": "Daily GPU Models (Fast & Vision)",
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "api": "openai-completions",
+        "models": [
+          { "id": "qwen9b-chat-vision:latest", "name": "Fast Chat, Files & Vision (9B)", "input": ["text", "image"], "contextWindow": 32768, "maxTokens": 8192 },
+          { "id": "qwen9b-deep-think:latest", "name": "Deep Step-by-Step Reasoning (9B)", "reasoning": true, "input": ["text", "image"], "contextWindow": 32768, "maxTokens": 8192 }
+        ]
+      },
+      "tfpr-router": {
+        "name": "Verified & Multi-Model Pipelines",
+        "baseUrl": "http://127.0.0.1:11435/v1",
+        "api": "openai-completions",
+        "apiKey": { "source": "env", "provider": "default", "id": "TFPR_LOCAL_PORT_TOKEN" },
+        "models": [
+          { "id": "auto", "name": "Auto-Pick Best Model for Task", "input": ["text", "image"], "contextWindow": 32768, "maxTokens": 8192 },
+          { "id": "consensus", "name": "Code & Math Sandbox Verifier (Fast)", "input": ["text"], "contextWindow": 32768, "maxTokens": 8192 },
+          { "id": "tfpr", "name": "3-Model Deep Proof (Anti-Hallucination)", "input": ["text"], "contextWindow": 32768, "maxTokens": 8192 }
+        ]
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "workspace": {
+        "enabled": true,
+        "transport": "stdio",
+        "command": "python",
+        "args": ["-u", "-m", "tfpr_runtime.mcp_workspace_server"]
+      }
+    }
+  }
+}

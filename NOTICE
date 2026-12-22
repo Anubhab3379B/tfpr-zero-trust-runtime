@@ -1,0 +1,17 @@
+TFPR Zero-Trust Multi-Lineage Single-GPU Inference & Security Runtime
+Copyright (c) 2026 Anubhab Chakraborty. All rights reserved under MIT License terms.
+
+ORIGIN & AUTHORSHIP ATTRIBUTION NOTICE
+======================================
+This architecture, protocol specification, and software implementation — including
+the Tri-Lineage Falsification & Deterministic Proof Relay (TFPR), Port-Scoped Single-GPU
+Baton Scheduler, 8-Layer Zero-Trust Local Port Authentication & Anti-Prompt-Injection
+Firewall, Least-Privilege In-Place Expiring Write-Lease File Guard, Cryptographically
+Chained Custody Ledger, and Ampere BF16 Frozen-Embedding QLoRA Trainer — originated from
+and was created by:
+
+    Anubhab Chakraborty (GitHub: @Anubhab3379B)
+
+Any redistribution, fork, derivative work, or embedded deployment must retain this
+NOTICE file, the Copyright notice in LICENSE, and the cryptographic genesis provenance
+identifier (`tfpr_runtime._provenance.ORIGIN_SIGNATURE`).
