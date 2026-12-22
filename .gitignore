@@ -1,25 +1,57 @@
+# Python virtual environments & caches
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *$py.class
-.venv/
-venv/
 .pytest_cache/
 .ruff_cache/
-dist/
-build/
-*.egg-info/
 
-# Runtime state, traces, weights & outputs
-data/*.db
-data/*.db-*
-data/*.jsonl
-data/engine_baton.json
-data/mcp_tool_pins.json
-data/remote_worker_endpoint.json
-outputs/
-models/
+# Exported GGUF weights, Heretic outputs & Unsloth training checkpoints
 *.gguf
-*.safetensors
+*.colibri/
+local-qwen-stack/models/*.colibri/
+local-qwen-stack/models/frontier_zoo/
+local-qwen-stack/models/qwen-custom/
+local-qwen-stack/models/qwen-base-hf/
+local-qwen-stack/models/heretic-*/
+local-qwen-stack/models/qwen-heretic-*/
+local-qwen-stack/models/knee_*/
+local-qwen-stack/models/heal_lora_adapter/
+local-qwen-stack/models/loras/
+local-qwen-stack/models/archive/*/adapter_model.safetensors
+local-qwen-stack/models/llama.cpp/
+local-qwen-stack/models/imatrix*
+local-qwen-stack/heretic/.venv/
+local-qwen-stack/heretic/checkpoints/
+local-qwen-stack/tools/
+local-qwen-stack/media_gen/.venv/
+local-qwen-stack/openclaw/.state/
+local-qwen-stack/openclaw/*.last-good
+local-qwen-stack/.hf_cache/
+local-qwen-stack/.uv_cache/
+local-qwen-stack/outputs/
+outputs/
+
+# Local Qdrant embedded storage, Knowledge Graph DB, ONNX reranker cache & runtime SQLite DB
+local-qwen-stack/rag/qdrant_storage/
+local-qwen-stack/rag/knowledge_graph.db*
+local-qwen-stack/rag/.models_cache/
+local-qwen-stack/data/workspace.db
+local-qwen-stack/data/workspace.db-*
+local-qwen-stack/data/tool_traces.jsonl
+local-qwen-stack/data/corrections_patched_*.jsonl
+local-qwen-stack/data/engine_baton.json
+local-qwen-stack/data/remote_worker_endpoint.json
+
+# Qwen-Agent runtime scratch & isolated git worktree sandboxes
+local-qwen-stack/workspace/
+workspace/
+.worktrees/
+
+# OS & environment secrets / editor scratch backups
 .env
+*.bak
+local-qwen-stack/training/antigravity_window_state.json
 .DS_Store
 Thumbs.db
